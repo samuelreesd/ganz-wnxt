@@ -1,24 +1,24 @@
 *** Build the AMI from the WNXT Prod Image Builder 10.20.150.115
 aws ec2 create-image \
   --instance-id i-07d0055cac7d7dc3e \
-  --name "WNXT-Prod20-User-AMI-v7" \
-  --description "WNXT Prod20 User AMI Branch Build #159.2" \
+  --name "WNXT-Prod20-User-AMI-v15" \
+  --description "WNXT Prod20 Fixed Purchase Issues #168.1" \
   --no-reboot \
   --region us-east-1
 
 *** Check if the AMI is ready
 aws ec2 describe-images \
-  --filters "Name=name,Values=WNXT-Prod20-User-AMI-v7" \
+  --filters "Name=name,Values=WNXT-Prod20-User-AMI-v15" \
   --query "Images[*].{ID:ImageId,State:State,Name:Name}" \
   --region us-east-1
 
 *************************************** Create new Launch Template version with new AMI
 aws ec2 create-launch-template-version \
   --launch-template-id  lt-000c91378cae1aaa3  \
-  --source-version 5 \
-  --version-description "v7 - Branch Build #159.2" \
+  --source-version 12 \
+  --version-description "WNXT Prod20 Fixed Purchase Issues #168.1" \
   --launch-template-data '{
-    "ImageId": "ami-07cfa11be39a22737",
+    "ImageId": "ami-03f999caca7cb2c81",
     "InstanceType": "m7i.large",
     "TagSpecifications": [
       {
@@ -39,10 +39,10 @@ aws ec2 describe-launch-template-versions \
   --output table \
   --region us-east-1
 
-*** Set v6 as default
+*** Set v13 as default
 aws ec2 modify-launch-template \
   --launch-template-id lt-000c91378cae1aaa3 \
-  --default-version 6 \
+  --default-version 13 \
   --region us-east-1
 
 *** Confirm the default, latest version of the Launch Template
